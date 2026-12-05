@@ -10,3 +10,8 @@ async function getLayer(path: string, message: string): Promise<GeographicLayer>
 
 export const getMunicipality = () => getLayer('municipality', 'Não foi possível carregar o limite municipal.')
 export const getGreenAreas = () => getLayer('green-areas', 'Não foi possível carregar as áreas verdes.')
+export async function getIndicators(): Promise<Record<string, unknown>> {
+  const response = await fetch(`${API_URL}/indicators`)
+  if (!response.ok) throw new Error('Não foi possível carregar os indicadores.')
+  return response.json() as Promise<Record<string, unknown>>
+}
