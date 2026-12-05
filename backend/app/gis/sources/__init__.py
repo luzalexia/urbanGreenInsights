@@ -1,0 +1,1 @@
+"""External GIS source adapters."""
