@@ -1,0 +1,395 @@
+# 1. Visão geral do produto
+
+## 1.1. Nome do projeto
+
+**Urban Green Insights — Análise Geoespacial de Áreas Verdes Urbanas**
+
+## 1.2. Descrição
+
+O Urban Green Insights será uma aplicação de análise geoespacial destinada a identificar, mapear e avaliar a distribuição espacial de áreas verdes urbanas, permitindo analisar sua distribuição territorial, proximidade da população e acessibilidade a espaços verdes.
+
+A aplicação utilizará dados geográficos públicos, técnicas de geoprocessamento e ferramentas de análise espacial para produzir indicadores e visualizações que apoiem a compreensão da distribuição das áreas verdes no território urbano.
+
+O projeto será desenvolvido em Python, com utilização da ArcGIS API for Python e bibliotecas complementares de análise geoespacial.
+
+## 1.3. Problema
+
+A distribuição de áreas verdes nas cidades nem sempre ocorre de maneira equilibrada. Alguns bairros podem apresentar boa disponibilidade de parques e praças, enquanto outros possuem acesso limitado a esses espaços.
+
+A ausência de uma análise espacial integrada dificulta a identificação de regiões com baixa cobertura vegetal, áreas distantes de espaços públicos verdes e possíveis desigualdades territoriais.
+
+O projeto pretende transformar dados geográficos em informações que permitam identificar esses padrões.
+
+## 1.4. Objetivo geral
+
+Desenvolver uma aplicação que permita mapear, processar e analisar a distribuição espacial de áreas verdes urbanas, gerando indicadores geográficos e mapas interativos para apoiar análises territoriais.
+
+## 1.5. Objetivos específicos
+
+- Identificar e integrar bases geográficas públicas.
+- Manipular e padronizar dados espaciais utilizando Python.
+- Automatizar etapas de processamento geográfico.
+- Identificar áreas verdes e calcular sua distribuição territorial.
+- Realizar análises de proximidade entre áreas verdes e setores populacionais.
+- Identificar regiões com menor disponibilidade de espaços verdes.
+- Criar mapas temáticos e indicadores espaciais.
+- Disponibilizar os resultados em um dashboard interativo.
+
+# 2. Público-alvo
+
+- Analistas GIS e profissionais de geoprocessamento.
+- Profissionais de planejamento urbano.
+- Analistas ambientais.
+- Pesquisadores e estudantes de geografia, meio ambiente e geotecnologias.
+- Gestores públicos interessados em planejamento territorial.
+
+# 3. Escopo do produto
+
+## 3.1. Funcionalidades do MVP
+
+O MVP deverá contemplar cinco módulos principais:
+
+1. Aquisição e integração de dados geográficos.
+2. Tratamento e processamento de dados espaciais.
+3. Análise da distribuição de áreas verdes.
+4. Análise de proximidade e acessibilidade.
+5. Visualização dos resultados em mapas e indicadores.
+
+## 3.2. Fora do escopo inicial
+
+- Aplicativo mobile.
+- Atualização de dados em tempo real.
+- Modelos preditivos de expansão urbana.
+- Inteligência artificial para classificação automática de imagens.
+- Integração com sistemas municipais proprietários.
+- Análise de qualidade ambiental por sensoriamento remoto avançado.
+
+Esses recursos poderão ser considerados em versões futuras.
+
+# 4. Requisitos funcionais
+
+## RF01 — Seleção da área de estudo
+
+O sistema deverá permitir selecionar a área geográfica utilizada na análise.
+
+Critérios:
+- Definir inicialmente São José dos Campos – SP.
+- Permitir trabalhar com limites municipais.
+- Permitir utilizar setores censitários como unidades de análise.
+- Armazenar a referência geográfica e o sistema de coordenadas utilizado.
+
+## RF02 — Aquisição de dados geográficos
+
+O sistema deverá permitir obter e integrar dados de fontes públicas.
+
+Dados previstos:
+- Limites municipais.
+- Setores censitários.
+- Áreas verdes, parques e praças.
+- População por setor censitário.
+- Informações complementares de cobertura e uso do solo.
+
+Cada conjunto de dados deverá possuir:
+- Fonte.
+- Data de obtenção.
+- Sistema de coordenadas.
+- Descrição dos atributos.
+- Identificação da versão.
+
+## RF03 — Tratamento e processamento geográfico
+
+O sistema deverá executar procedimentos automatizados de preparação dos dados.
+
+Operações:
+- Leitura de arquivos geográficos.
+- Verificação de geometrias inválidas.
+- Padronização de atributos.
+- Remoção de registros duplicados.
+- Transformação de sistemas de coordenadas.
+- Recorte espacial pela área de estudo.
+- Integração de diferentes camadas geográficas.
+
+## RF04 — Análise da distribuição de áreas verdes
+
+O sistema deverá calcular indicadores espaciais para avaliar a distribuição de áreas verdes.
+
+Indicadores:
+- Quantidade de áreas verdes identificadas.
+- Área total de espaços verdes em hectares.
+- Distribuição por bairro ou setor censitário.
+- Percentual de cobertura de áreas verdes.
+- Área verde por habitante, quando houver dados populacionais compatíveis.
+
+## RF05 — Análise de proximidade e acessibilidade
+
+O sistema deverá calcular a proximidade entre áreas verdes e setores populacionais.
+
+Operações:
+- Criar zonas de influência (buffers) de 300 m, 500 m e 1 km.
+- Identificar setores censitários que intersectam as zonas de influência.
+- Calcular a proporção da população localizada nessas áreas, quando possível.
+- Identificar regiões com baixa proximidade de espaços verdes.
+- Gerar mapas de áreas atendidas e não atendidas pelos critérios definidos.
+
+A análise deverá considerar limitações metodológicas: distância em linha reta não representa necessariamente o percurso real de caminhada.
+
+## RF06 — Visualização geoespacial
+
+O sistema deverá disponibilizar mapas interativos com diferentes camadas.
+
+Camadas:
+- Limites municipais.
+- Setores censitários.
+- Áreas verdes.
+- Zonas de influência.
+- Regiões com menor proximidade de áreas verdes.
+
+O usuário deverá conseguir:
+- Ativar e desativar camadas.
+- Consultar atributos de feições.
+- Navegar pelo mapa.
+- Visualizar legendas.
+- Consultar indicadores associados à área selecionada.
+
+## RF07 — Dashboard de indicadores
+
+O sistema deverá apresentar um painel com indicadores consolidados.
+
+Indicadores iniciais:
+- Número de áreas verdes.
+- Área verde total em hectares.
+- Percentual da população dentro das zonas de influência.
+- Distribuição de áreas verdes por setor censitário.
+- Setores com menor proximidade de áreas verdes.
+
+## RF08 — Exportação de resultados
+
+O sistema deverá permitir exportar:
+- Tabelas em CSV.
+- Dados geográficos em GeoJSON.
+- Mapas e resultados em formatos de imagem ou PDF, em uma versão posterior.
+
+# 5. Requisitos não funcionais
+
+## RNF01 — Linguagem e tecnologias
+
+Python como linguagem principal.
+
+Bibliotecas e ferramentas:
+- ArcGIS API for Python.
+- GeoPandas.
+- Pandas.
+- Shapely.
+- PyProj.
+- Matplotlib ou Plotly.
+- Streamlit.
+- SQL e PostgreSQL/PostGIS, em evolução futura.
+
+## RNF02 — Qualidade dos dados
+
+- Validar geometrias antes das análises.
+- Registrar fontes e datas de atualização.
+- Preservar a referência espacial dos dados.
+- Documentar limitações e inconsistências encontradas.
+
+## RNF03 — Desempenho
+
+- Evitar processamento repetido de dados já tratados.
+- Utilizar recortes espaciais para reduzir o volume processado.
+- Separar aquisição, processamento e visualização.
+- Armazenar resultados intermediários quando necessário.
+
+## RNF04 — Manutenibilidade
+
+- Código organizado em módulos.
+- Funções reutilizáveis.
+- Configurações separadas do código.
+- Documentação técnica.
+- Versionamento com Git.
+
+## RNF05 — Reprodutibilidade
+
+- Registrar fontes de dados.
+- Documentar parâmetros das análises.
+- Permitir executar novamente os pipelines.
+- Manter instruções de instalação e execução.
+
+# 6. Arquitetura da solução
+
+A aplicação será dividida em quatro camadas.
+
+## Camada 1 — Aquisição de dados
+
+Responsável por consultar, baixar e carregar os dados geográficos.
+
+Tecnologias:
+- ArcGIS API for Python.
+- GeoPandas.
+- APIs e serviços geográficos públicos.
+
+## Camada 2 — Processamento geoespacial
+
+Responsável pela limpeza, transformação e integração dos dados.
+
+Tecnologias:
+- Python.
+- Pandas.
+- GeoPandas.
+- Shapely.
+- PyProj.
+
+## Camada 3 — Análise espacial
+
+Responsável pelo cálculo dos indicadores e execução das análises.
+
+Processos:
+- Interseção espacial.
+- Buffer.
+- Overlay.
+- Cálculo de áreas.
+- Agregação por setor censitário.
+- Análise de proximidade.
+
+## Camada 4 — Visualização
+
+Responsável pela apresentação dos mapas, indicadores e resultados.
+
+Tecnologias:
+- Streamlit.
+- ArcGIS Maps SDK ou mapas interativos compatíveis.
+- Plotly.
+
+# 7. Fontes de dados previstas
+
+As fontes deverão ser verificadas antes da implementação, considerando disponibilidade, licença e cobertura geográfica.
+
+- IBGE: setores censitários, malhas territoriais e dados populacionais.
+- Prefeitura de São José dos Campos: parques, praças, áreas verdes e dados municipais disponíveis.
+- MapBiomas: informações de cobertura e uso do solo.
+- OpenStreetMap: parques, praças e outros elementos geográficos colaborativos.
+- ArcGIS Living Atlas: camadas geográficas públicas disponíveis para consulta.
+
+# 8. Modelo de dados conceitual
+
+## Entidades principais
+
+### AreaVerde
+- id
+- nome
+- categoria
+- geometria
+- area_hectares
+- fonte
+- data_atualizacao
+
+### SetorCensitario
+- id_setor
+- municipio
+- bairro
+- populacao
+- geometria
+
+### AnaliseEspacial
+- id
+- tipo_analise
+- parametro_distancia
+- data_processamento
+- area_estudada
+- resultado
+
+### Indicador
+- id
+- nome
+- valor
+- unidade
+- setor_censitario
+- analise_id
+
+# 9. Regras de negócio
+
+- RB01: somente áreas verdes localizadas dentro da área de estudo serão consideradas nos indicadores municipais.
+- RB02: geometrias inválidas deverão ser identificadas e tratadas antes dos cálculos.
+- RB03: as áreas deverão ser calculadas em um sistema de coordenadas projetado adequado à região, e não diretamente em coordenadas geográficas.
+- RB04: a área verde por habitante será calculada pela divisão da área verde em metros quadrados pela população correspondente.
+- RB05: zonas de influência serão calculadas com parâmetros configuráveis.
+- RB06: os resultados deverão identificar a fonte e a data de referência dos dados.
+- RB07: setores sem dados populacionais não poderão receber indicadores per capita.
+- RB08: sobreposições entre áreas verdes deverão ser tratadas para evitar dupla contagem.
+
+# 10. Critérios de aceite do MVP
+
+O MVP será considerado concluído quando:
+
+- [ ] For possível carregar os limites municipais.
+- [ ] For possível integrar setores censitários e dados populacionais.
+- [ ] For possível carregar e visualizar áreas verdes.
+- [ ] O pipeline de limpeza e padronização funcionar.
+- [ ] O sistema calcular a área total de espaços verdes.
+- [ ] O sistema calcular buffers de proximidade.
+- [ ] For possível identificar setores dentro e fora das zonas de influência.
+- [ ] Os indicadores forem apresentados em um dashboard.
+- [ ] Os mapas puderem ser consultados interativamente.
+- [ ] Os resultados puderem ser exportados.
+- [ ] O projeto possuir documentação e instruções de execução.
+
+# 11. Roadmap de desenvolvimento
+
+## Fase 1 — Planejamento e dados
+- Definir a área de estudo.
+- Pesquisar fontes de dados.
+- Baixar os dados municipais e censitários.
+- Documentar os dados e suas referências espaciais.
+
+## Fase 2 — Pipeline geoespacial
+- Implementar leitura dos dados.
+- Criar funções de limpeza.
+- Padronizar os sistemas de coordenadas.
+- Realizar recortes espaciais.
+- Salvar dados tratados.
+
+## Fase 3 — Análises espaciais
+- Identificar áreas verdes.
+- Calcular áreas e distribuição.
+- Implementar buffers.
+- Cruzar dados populacionais.
+- Gerar indicadores.
+
+## Fase 4 — Dashboard
+- Criar visualização cartográfica.
+- Implementar filtros.
+- Criar cartões de indicadores.
+- Criar gráficos e tabelas.
+- Implementar exportação.
+
+## Fase 5 — Qualidade e publicação
+- Testar os pipelines.
+- Validar os resultados geográficos.
+- Documentar arquitetura.
+- Criar README.
+- Publicar o código no GitHub.
+
+# 12. Indicadores de sucesso do projeto
+
+- Percentual de etapas do processamento automatizadas.
+- Quantidade de camadas geográficas integradas.
+- Quantidade de indicadores espaciais calculados.
+- Tempo de execução do pipeline.
+- Reprodutibilidade dos resultados.
+- Quantidade de análises disponíveis no dashboard.
+
+# 13. Evoluções futuras
+
+- Classificação de cobertura vegetal utilizando imagens de satélite.
+- Cálculo de NDVI para análise da vegetação.
+- Análise de acessibilidade por rede viária.
+- Identificação de áreas prioritárias para implantação de novos espaços verdes.
+- Comparação temporal da cobertura vegetal.
+- Integração com PostGIS.
+- Disponibilização de APIs REST.
+- Automatização da atualização das bases geográficas.
+
+# 14. Resultado esperado
+
+Ao final do projeto, será disponibilizada uma aplicação funcional capaz de integrar dados geográficos, executar análises espaciais automatizadas e apresentar indicadores sobre a distribuição e proximidade de áreas verdes urbanas.
+
+O produto deverá demonstrar conhecimentos práticos em Python, ArcGIS API for Python, geoprocessamento, análise espacial, integração de dados e visualização geográfica.
