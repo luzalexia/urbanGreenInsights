@@ -1,0 +1,6 @@
+#root { min-height: 100vh; }
+.dashboard { max-width: 1180px; margin: 0 auto; padding: 3rem 1.5rem; color: #132d1a; }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin: .25rem 0; }
+.map { height: min(65vh, 640px); width: 100%; margin-top: 1.5rem; border-radius: 1rem; overflow: hidden; }
+.status { padding: 1rem; background: #edf7ef; border-radius: .75rem; }
+footer { margin-top: 1rem; color: #47604d; }
