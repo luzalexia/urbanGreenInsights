@@ -14,7 +14,7 @@ function App() {
       setMunicipality(boundary); setGreenAreas(greens); setIndicators(analysis)
     }).catch(() => setError('Os dados ainda não estão disponíveis. Execute a aquisição no backend e tente novamente.'))
   }, [])
-  return <main className="dashboard"><header><p>São José dos Campos · SP</p><h1>Urban Green Insights</h1><p>Análise geoespacial de áreas verdes urbanas.</p></header>
+  return <main className="dashboard"><header className="hero"><p className="hero__location">São José dos Campos · SP</p><h1>Urban Green Insights</h1><p className="hero__subtitle">Análise geoespacial de áreas verdes urbanas</p></header>
     {error ? <p className="status">{error}</p> : null}
     {!error && (!municipality || !greenAreas) ? <p className="status">Carregando camadas geográficas…</p> : null}
     {municipality && greenAreas ? <GreenMap municipality={municipality} greenAreas={greenAreas} /> : null}
