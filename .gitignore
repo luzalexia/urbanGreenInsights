@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 backend/.venv/
 backend/.pytest_cache/
+backend/.pytest_tmp/
 backend/.env
 
 # Node / Vite
